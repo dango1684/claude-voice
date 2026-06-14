@@ -47,7 +47,7 @@ def speak():
     res = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
         headers={"xi-api-key": API_KEY, "Content-Type": "application/json"},
-        json={"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": {"stability": 0.7, "similarity_boost": 0.75, "speed": 0.85}}
+        json={"text": text, "model_id": "eleven_multilingual_v3", "voice_settings": {"stability": 0.7, "similarity_boost": 0.75, "speed": 0.85}}
     )
     return send_file(io.BytesIO(res.content), mimetype="audio/mpeg")
 
