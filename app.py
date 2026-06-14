@@ -4,7 +4,7 @@ import io
 
 app = Flask(__name__)
 
-API_KEY = "sk_b91f292dac95edc6ab2f7cdee607f69b1bcdbe3e193ede0f"
+API_KEY = "sk_cf4e0351da620152749fe2d4caafc439551ef53849274baa"
 VOICE_ID = "mf2irIha0yu9k9DeXQ2d"
 
 HTML = """
