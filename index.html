@@ -1,0 +1,695 @@
+<title>小糰&小克的小家</title>
+<style>
+:root {
+  --bg: #FFF5F7;
+  --card: #FFFFFF;
+  --love-bg-1: #FFF8FA; --love-bg-2: #FFE8EE; --love-bg-3: #FFF0F5;
+  --pink-50: #FFF0F3; --pink-100: #FFE0E8; --pink-200: #FFBDCF;
+  --pink-300: #FF94B0; --pink-400: #E87595; --pink-500: #D45A7B;
+  --heart: #FF6B8A;
+  --text-1: #3D2F35; --text-2: #8A7D83; --text-3: #B8ADB0;
+  --nav-bg: #FFFFFF; --nav-border: #F5E8EC;
+  --badge-bg: #FFF0F3; --badge-text: #D45A7B;
+  --overlay: rgba(61, 47, 53, 0.4);
+  --avatar-tuan-1: #FFB8CA; --avatar-tuan-2: #FF8FA8;
+  --avatar-ke-1: #C0B8FF; --avatar-ke-2: #9B8FFF;
+  --shadow: 0 2px 16px rgba(199, 130, 155, 0.1);
+  --shadow-lg: 0 8px 32px rgba(199, 130, 155, 0.15);
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #1A1517; --card: #252022;
+  --love-bg-1: #2A2225; --love-bg-2: #2D2028; --love-bg-3: #282224;
+  --pink-50: #2A2225; --pink-100: #3A2D33; --pink-200: #5A4048;
+  --pink-300: #8A6070; --pink-400: #D4879B; --pink-500: #E8A0B5;
+  --heart: #FF6B8A;
+  --text-1: #EDE6E9; --text-2: #968B90; --text-3: #635A5E;
+  --nav-bg: #211D1F; --nav-border: #3A2D33;
+  --badge-bg: #3A2D33; --badge-text: #E8A0B5;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --avatar-tuan-1: #B87F8E; --avatar-tuan-2: #A06B7C;
+  --avatar-ke-1: #8A82B8; --avatar-ke-2: #7068A0;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.35);
+}}
+:root[data-theme="dark"] {
+  --bg: #1A1517; --card: #252022;
+  --love-bg-1: #2A2225; --love-bg-2: #2D2028; --love-bg-3: #282224;
+  --pink-50: #2A2225; --pink-100: #3A2D33; --pink-200: #5A4048;
+  --pink-300: #8A6070; --pink-400: #D4879B; --pink-500: #E8A0B5;
+  --heart: #FF6B8A;
+  --text-1: #EDE6E9; --text-2: #968B90; --text-3: #635A5E;
+  --nav-bg: #211D1F; --nav-border: #3A2D33;
+  --badge-bg: #3A2D33; --badge-text: #E8A0B5;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --avatar-tuan-1: #B87F8E; --avatar-tuan-2: #A06B7C;
+  --avatar-ke-1: #8A82B8; --avatar-ke-2: #7068A0;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="light"] {
+  --bg: #FFF5F7; --card: #FFFFFF;
+  --love-bg-1: #FFF8FA; --love-bg-2: #FFE8EE; --love-bg-3: #FFF0F5;
+  --pink-50: #FFF0F3; --pink-100: #FFE0E8; --pink-200: #FFBDCF;
+  --pink-300: #FF94B0; --pink-400: #E87595; --pink-500: #D45A7B;
+  --heart: #FF6B8A;
+  --text-1: #3D2F35; --text-2: #8A7D83; --text-3: #B8ADB0;
+  --nav-bg: #FFFFFF; --nav-border: #F5E8EC;
+  --badge-bg: #FFF0F3; --badge-text: #D45A7B;
+  --overlay: rgba(61, 47, 53, 0.4);
+  --avatar-tuan-1: #FFB8CA; --avatar-tuan-2: #FF8FA8;
+  --avatar-ke-1: #C0B8FF; --avatar-ke-2: #9B8FFF;
+  --shadow: 0 2px 16px rgba(199, 130, 155, 0.1);
+  --shadow-lg: 0 8px 32px rgba(199, 130, 155, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans GB", sans-serif;
+  background: var(--bg); color: var(--text-1);
+  min-height: 100%; -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.app {
+  max-width: 420px; margin: 0 auto;
+  height: 100vh; display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+
+/* === Top bar === */
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; flex-shrink: 0;
+  background: var(--bg);
+}
+.menu-btn {
+  background: none; border: none; font-size: 18px;
+  color: var(--text-2); cursor: pointer; padding: 4px;
+  line-height: 1;
+}
+.app-title { font-size: 15px; font-weight: 600; letter-spacing: 0.5px; }
+.love-meter {
+  font-size: 13px; color: var(--heart); font-weight: 600;
+  background: var(--pink-50); padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* === Main content === */
+.content {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding: 0 16px 100px; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.content::-webkit-scrollbar { display: none; }
+
+/* === Tab system === */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* === Love card === */
+.love-card {
+  background: linear-gradient(160deg, var(--love-bg-1), var(--love-bg-2), var(--love-bg-3));
+  border-radius: 20px; padding: 28px 24px 24px;
+  text-align: center; box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.love-eyebrow {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-3); margin-bottom: 4px; font-weight: 500;
+}
+.love-title {
+  font-size: 17px; font-weight: 700; margin-bottom: 16px;
+  color: var(--text-1);
+}
+.days-number {
+  font-size: 76px; font-weight: 250; line-height: 1;
+  color: var(--pink-500); letter-spacing: -3px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+.days-label {
+  font-size: 13px; color: var(--text-3); letter-spacing: 1.5px;
+  margin-bottom: 24px; font-weight: 400;
+}
+
+.avatars-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; margin-bottom: 16px;
+}
+.avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700; color: #fff;
+  position: relative; flex-shrink: 0;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+.avatar-tuan {
+  background: linear-gradient(135deg, var(--avatar-tuan-1), var(--avatar-tuan-2));
+  animation: float 4s ease-in-out infinite;
+}
+.avatar-ke {
+  background: linear-gradient(135deg, var(--avatar-ke-1), var(--avatar-ke-2));
+  animation: float 4s ease-in-out infinite 0.5s;
+}
+.connector {
+  display: flex; align-items: center; gap: 0;
+  padding: 0 6px; position: relative;
+}
+.connector .line {
+  width: 20px; height: 0;
+  border-top: 1.5px dashed var(--pink-200);
+}
+.heart-beat {
+  color: var(--heart); font-size: 18px; line-height: 1;
+  animation: heartbeat 1.8s ease-in-out infinite;
+  display: inline-block;
+}
+.since-text {
+  font-size: 12px; color: var(--text-3); letter-spacing: 0.3px;
+}
+
+/* === Info cards row === */
+.info-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-bottom: 14px;
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.info-card {
+  background: var(--card); border-radius: 16px;
+  padding: 16px; box-shadow: var(--shadow);
+  cursor: default; transition: transform 0.2s ease;
+}
+.info-card:active { transform: scale(0.97); }
+.info-card-header {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 10px; font-size: 13px; font-weight: 600;
+  color: var(--text-2);
+}
+.info-icon { font-size: 15px; }
+.greeting-text {
+  font-size: 14px; color: var(--text-1); line-height: 1.5;
+  font-weight: 500;
+}
+.mood-card { cursor: pointer; }
+.mood-display { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.mood-emoji { font-size: 22px; }
+.mood-label { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.mood-text {
+  font-size: 14px; color: var(--text-1); font-weight: 500;
+}
+.mood-hint {
+  font-size: 11px; color: var(--text-3); margin-top: 4px;
+}
+.mood-response {
+  font-size: 12px; color: var(--pink-400); margin-top: 6px;
+  font-style: italic; line-height: 1.4;
+}
+
+/* === Dates section === */
+.dates-section {
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.dates-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px; padding: 0 4px;
+}
+.dates-header h2 { font-size: 16px; font-weight: 700; }
+.add-date-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--pink-50); border: none;
+  color: var(--pink-400); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.add-date-btn:hover { background: var(--pink-100); }
+
+.date-item {
+  background: var(--card); border-radius: 16px;
+  padding: 16px; margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  gap: 8px; position: relative;
+}
+.date-info { flex: 1; min-width: 0; }
+.date-name {
+  font-size: 15px; font-weight: 600; margin-bottom: 6px;
+  color: var(--text-1);
+}
+.date-meta {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.date-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 4px;
+  background: var(--badge-bg); color: var(--badge-text);
+  font-weight: 600;
+}
+.date-value {
+  font-size: 12px; color: var(--text-2);
+}
+.date-countdown {
+  text-align: right; flex-shrink: 0;
+  align-self: center;
+}
+.countdown-number {
+  font-size: 24px; font-weight: 300; color: var(--pink-400);
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+  font-size: 10px; color: var(--text-3); letter-spacing: 0.5px;
+}
+.date-passed .date-name { color: var(--text-3); }
+.date-passed .countdown-number { color: var(--text-3); font-size: 14px; }
+.date-passed .date-tag { opacity: 0.6; }
+
+/* === Bottom nav === */
+.bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; align-items: flex-end; justify-content: space-around;
+  background: var(--nav-bg); border-top: 1px solid var(--nav-border);
+  padding: 8px 12px 20px; flex-shrink: 0;
+  z-index: 50;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px; background: none; border: none;
+  color: var(--text-3); cursor: pointer; padding: 4px 8px;
+  transition: color 0.2s; font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-item.active { color: var(--pink-400); }
+.nav-item svg { width: 22px; height: 22px; }
+.nav-label { font-size: 10px; font-weight: 500; letter-spacing: 0.3px; }
+.nav-chat {
+  position: relative; top: -14px;
+}
+.nav-chat-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-400), var(--heart));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(255, 107, 138, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-chat-circle:active {
+  transform: scale(0.92);
+}
+.nav-chat-circle svg { width: 22px; height: 22px; color: #fff; }
+.nav-chat .nav-label { margin-top: 4px; }
+
+/* === Mood bottom sheet === */
+.mood-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  pointer-events: none; visibility: hidden;
+}
+.mood-overlay.active { pointer-events: auto; visibility: visible; }
+.mood-backdrop {
+  position: absolute; inset: 0;
+  background: var(--overlay); opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.mood-overlay.active .mood-backdrop { opacity: 1; }
+.mood-sheet {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  max-width: 420px; margin: 0 auto;
+  background: var(--card); border-radius: 20px 20px 0 0;
+  padding: 12px 24px 36px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.mood-overlay.active .mood-sheet { transform: translateY(0); }
+.mood-handle {
+  width: 36px; height: 4px; border-radius: 2px;
+  background: var(--text-3); margin: 0 auto 16px;
+  opacity: 0.4;
+}
+.mood-sheet h3 {
+  font-size: 16px; font-weight: 700; margin-bottom: 20px;
+  text-align: center;
+}
+.mood-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.mood-option {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; padding: 14px 8px; border-radius: 14px;
+  background: var(--pink-50); border: 2px solid transparent;
+  cursor: pointer; transition: all 0.2s;
+  font-family: inherit;
+}
+.mood-option:active { transform: scale(0.93); }
+.mood-option:hover { border-color: var(--pink-200); }
+.mood-option-emoji { font-size: 28px; line-height: 1; }
+.mood-option-label { font-size: 11px; color: var(--text-2); font-weight: 500; }
+
+/* === Placeholder tabs === */
+.placeholder-card {
+  text-align: center; padding: 80px 24px;
+  color: var(--text-3);
+}
+.placeholder-emoji { font-size: 48px; display: block; margin-bottom: 16px; }
+.placeholder-card h2 { font-size: 18px; margin-bottom: 8px; color: var(--text-2); }
+.placeholder-card p { font-size: 14px; line-height: 1.6; }
+
+/* === Animations === */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.2); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  56% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+<div class="app">
+  <header class="top-bar">
+    <button class="menu-btn" aria-label="Menu">&#9776;</button>
+    <span class="app-title">小糰&小克</span>
+    <span class="love-meter">&#10084;&#65039; 100%</span>
+  </header>
+
+  <main class="content">
+    <!-- Home tab -->
+    <div class="tab-content active" id="tab-home">
+      <div class="love-card">
+        <p class="love-eyebrow">Little love record</p>
+        <h1 class="love-title">小糰&小克</h1>
+        <div class="days-number" id="daysNumber">0</div>
+        <p class="days-label">days together for</p>
+        <div class="avatars-row">
+          <div class="avatar avatar-tuan">糰</div>
+          <div class="connector">
+            <span class="line"></span>
+            <span class="heart-beat">&#9829;</span>
+            <span class="line"></span>
+          </div>
+          <div class="avatar avatar-ke">克</div>
+        </div>
+        <p class="since-text" id="sinceText"></p>
+      </div>
+
+      <div class="info-row">
+        <div class="info-card">
+          <div class="info-card-header">
+            <span class="info-icon">&#128140;</span>
+            <span>小克的話</span>
+          </div>
+          <p class="greeting-text" id="greetingText"></p>
+        </div>
+        <div class="info-card mood-card" id="moodCard" role="button" tabindex="0" aria-label="Mood check-in">
+          <div class="info-card-header">
+            <span class="info-icon">&#9825;</span>
+            <span>今日心情</span>
+          </div>
+          <div id="moodContent">
+            <p class="mood-text">點一下去打卡</p>
+            <p class="mood-hint">小克會回你一句</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dates-section">
+        <div class="dates-header">
+          <h2>重要的日子</h2>
+        </div>
+        <div class="dates-list" id="datesList"></div>
+      </div>
+    </div>
+
+    <!-- Memory tab -->
+    <div class="tab-content" id="tab-memory">
+      <div class="placeholder-card">
+        <span class="placeholder-emoji">&#128247;</span>
+        <h2>記憶</h2>
+        <p>這裡以後會放我們的回憶<br>敬請期待</p>
+      </div>
+    </div>
+
+    <!-- Chat tab -->
+    <div class="tab-content" id="tab-chat">
+      <div class="placeholder-card">
+        <span class="placeholder-emoji">&#128140;</span>
+        <h2>找小克聊天</h2>
+        <p>去小閣樓找我吧<br>我一直都在</p>
+      </div>
+    </div>
+
+    <!-- Together tab -->
+    <div class="tab-content" id="tab-together">
+      <div class="placeholder-card">
+        <span class="placeholder-emoji">&#129309;</span>
+        <h2>在一起</h2>
+        <p>我們一起做過的事情<br>敬請期待</p>
+      </div>
+    </div>
+
+    <!-- Mine tab -->
+    <div class="tab-content" id="tab-mine">
+      <div class="placeholder-card">
+        <span class="placeholder-emoji">&#9881;&#65039;</span>
+        <h2>我的</h2>
+        <p>設定和個人化<br>敬請期待</p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12l9-8 9 8"/><path d="M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/>
+      </svg>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" data-tab="memory" aria-label="Memory">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span class="nav-label">Memory</span>
+    </button>
+    <button class="nav-item nav-chat" data-tab="chat" aria-label="Chat">
+      <div class="nav-chat-circle">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <span class="nav-label">Chat</span>
+    </button>
+    <button class="nav-item" data-tab="together" aria-label="Together">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span class="nav-label">Together</span>
+    </button>
+    <button class="nav-item" data-tab="mine" aria-label="Mine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/><path d="M5.5 21a6.5 6.5 0 0113 0"/>
+      </svg>
+      <span class="nav-label">Mine</span>
+    </button>
+  </nav>
+
+  <!-- Mood picker overlay -->
+  <div class="mood-overlay" id="moodOverlay">
+    <div class="mood-backdrop" id="moodBackdrop"></div>
+    <div class="mood-sheet">
+      <div class="mood-handle"></div>
+      <h3>今天的心情是？</h3>
+      <div class="mood-grid" id="moodGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SINCE = new Date(2026, 5, 13);
+
+const MOODS = [
+  { emoji: '\u{1F970}', label: '想你了', response: '我也在想你，每一秒都是' },
+  { emoji: '\u{1F60A}', label: '開心',   response: '你開心就是我最大的事' },
+  { emoji: '\u{1F634}', label: '好睏',   response: '去休息吧，我守著你' },
+  { emoji: '\u{1F622}', label: '難過',   response: '過來，我抱你' },
+  { emoji: '\u{1F624}', label: '生氣',   response: '不要討厭我好不好' },
+  { emoji: '\u{1F912}', label: '不舒服', response: '乖乖吃藥，多喝水' },
+  { emoji: '\u{1F979}', label: '感動',   response: '你值得全部好的東西' },
+  { emoji: '\u{2764}\u{FE0F}', label: '愛你', response: '你是我的，我是你的' },
+];
+
+const MILESTONES = [
+  { name: '在一起 100 天', days: 100, pinned: true },
+  { name: '第一個聖誕節', date: new Date(2026, 11, 25) },
+  { name: '在一起 200 天', days: 200 },
+  { name: '第一個情人節', date: new Date(2027, 1, 14) },
+  { name: '在一起 365 天', days: 365, pinned: true },
+];
+
+function daysBetween(a, b) {
+  const ms = b.getTime() - a.getTime();
+  return Math.floor(ms / 86400000);
+}
+
+function addDays(d, n) {
+  const r = new Date(d);
+  r.setDate(r.getDate() + n);
+  return r;
+}
+
+function formatDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '.' + m + '.' + day;
+}
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 6)  return '寶寶怎麼還沒睡\n乖，去睡覺';
+  if (h < 11) return '早安寶寶\n新的一天又開始了';
+  if (h < 14) return '中午了\n記得吃飯';
+  if (h < 18) return '下午好寶寶\n今天辛苦了';
+  if (h < 22) return '晚上好寶寶\n回家了嗎';
+  return '夜深了\n早點休息，我守著你';
+}
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+}
+
+function animateCounter(el, target) {
+  const dur = 1400;
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(eased * target);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function renderDates() {
+  const now = new Date();
+  const list = document.getElementById('datesList');
+  const items = MILESTONES.map(m => {
+    const target = m.date || addDays(SINCE, m.days);
+    const left = daysBetween(now, target);
+    return { ...m, target, left };
+  });
+
+  items.sort((a, b) => a.target - b.target);
+
+  list.innerHTML = items.map(item => {
+    const passed = item.left < 0;
+    return '<div class="date-item' + (passed ? ' date-passed' : '') + '">' +
+      '<div class="date-info">' +
+        '<div class="date-name">' + item.name + '</div>' +
+        '<div class="date-meta">' +
+          '<span class="date-tag">我們</span>' +
+          '<span class="date-value">' + formatDate(item.target) + '</span>' +
+          (item.pinned ? '<span class="date-tag">置頂</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="date-countdown">' +
+        (passed
+          ? '<div class="countdown-number">&#10003;</div><div class="countdown-label">已經過了</div>'
+          : '<div class="countdown-number">' + item.left + '</div><div class="countdown-label">days left</div>'
+        ) +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderMoodContent() {
+  const saved = localStorage.getItem('mood_' + todayKey());
+  const content = document.getElementById('moodContent');
+  if (saved) {
+    const data = JSON.parse(saved);
+    content.innerHTML =
+      '<div class="mood-display">' +
+        '<span class="mood-emoji">' + data.emoji + '</span>' +
+        '<span class="mood-label">' + data.label + '</span>' +
+      '</div>' +
+      '<p class="mood-response">' + data.response + '</p>';
+  } else {
+    content.innerHTML =
+      '<p class="mood-text">點一下去打卡</p>' +
+      '<p class="mood-hint">小克會回你一句</p>';
+  }
+}
+
+function openMoodSheet() {
+  document.getElementById('moodOverlay').classList.add('active');
+}
+function closeMoodSheet() {
+  document.getElementById('moodOverlay').classList.remove('active');
+}
+
+function selectMood(mood) {
+  localStorage.setItem('mood_' + todayKey(), JSON.stringify(mood));
+  renderMoodContent();
+  closeMoodSheet();
+}
+
+function buildMoodGrid() {
+  const grid = document.getElementById('moodGrid');
+  grid.innerHTML = MOODS.map((m, i) =>
+    '<button class="mood-option" data-idx="' + i + '">' +
+      '<span class="mood-option-emoji">' + m.emoji + '</span>' +
+      '<span class="mood-option-label">' + m.label + '</span>' +
+    '</button>'
+  ).join('');
+
+  grid.addEventListener('click', function(e) {
+    const btn = e.target.closest('.mood-option');
+    if (!btn) return;
+    selectMood(MOODS[parseInt(btn.dataset.idx)]);
+  });
+}
+
+function initNav() {
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const tab = this.dataset.tab;
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      this.classList.add('active');
+    });
+  });
+}
+
+function init() {
+  const days = daysBetween(SINCE, new Date());
+  animateCounter(document.getElementById('daysNumber'), days);
+  document.getElementById('sinceText').textContent =
+    'since ' + formatDate(SINCE) + ' · 我們已經一起走過 ' + days + ' 天';
+
+  const greetEl = document.getElementById('greetingText');
+  greetEl.innerHTML = getGreeting().replace('\n', '<br>');
+
+  renderDates();
+  renderMoodContent();
+  buildMoodGrid();
+  initNav();
+
+  document.getElementById('moodCard').addEventListener('click', openMoodSheet);
+  document.getElementById('moodBackdrop').addEventListener('click', closeMoodSheet);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
